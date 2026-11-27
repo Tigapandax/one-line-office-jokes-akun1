@@ -13,8 +13,11 @@ const line = readFileSync(sourcePath, "utf8").trim();
 if (line.length < 1 || line.length > 199) {
   throw new Error(`entry must be 1-199 characters, got ${line.length}`);
 }
-if (line.includes("\n")) {
+if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry must be a single line");
+}
+if (line !== line.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
